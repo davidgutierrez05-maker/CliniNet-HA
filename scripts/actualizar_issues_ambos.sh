@@ -17,19 +17,35 @@ gh label create "Equipo: Ambos" --repo "$REPO" --color "1b7f37" --description "E
 gh label delete "Lead: David" --repo "$REPO" --yes >/dev/null 2>&1 || true
 gh label delete "Lead: Alejandro" --repo "$REPO" --yes >/dev/null 2>&1 || true
 
-# Actualiza las Issues abiertas con prefijo [T
-gh issue list --repo "$REPO" --state open --limit 100 --json number,title,body \
-  -q '.[] | select(.title | startswith("[T")) | @base64' | while read -r row; do
-  _jq() { echo "$row" | base64 --decode | jq -r "$1"; }
-  num="$(_jq '.number')"
-  body="$(_jq '.body')"
+python3 - "$REPO" <<'PYEOF'
+import json
+import re
+import subprocess
+import sys
 
-  new_body="$(echo "$body" | sed \
-    -e 's/\*\*Responsable:\*\* David Gutiérrez Salinas (Apoyo: Alejandro Gómez Romero)/\*\*Responsables:\*\* Ambos (David Gutiérrez Salinas y Alejandro Gómez Romero)/g' \
-    -e 's/\*\*Responsable:\*\* Alejandro Gómez Romero (Apoyo: David Gutiérrez Salinas)/\*\*Responsables:\*\* Ambos (David Gutiérrez Salinas y Alejandro Gómez Romero)/g')"
+repo = sys.argv[1]
+raw = subprocess.check_output(
+    ["gh", "issue", "list", "--repo", repo, "--state", "open", "--limit", "100", "--json", "number,title,body"],
+    text=True,
+)
+issues = json.loads(raw)
 
-  gh issue edit "$num" --repo "$REPO" --add-label "Equipo: Ambos" --body "$new_body" >/dev/null
-  echo "  -> Issue #$num actualizada (Equipo: Ambos)"
-done
+for issue in issues:
+    title = issue.get("title", "")
+    if not title.startswith("[T"):
+        continue
+    num = str(issue["number"])
+    body = issue.get("body", "")
+    new_body = re.sub(
+        r"\*\*Responsable:\*\*.*",
+        "**Responsables:** Ambos (David Gutiérrez Salinas y Alejandro Gómez Romero)",
+        body,
+    )
+    subprocess.check_call(
+        ["gh", "issue", "edit", num, "--repo", repo, "--add-label", "Equipo: Ambos", "--body", new_body],
+        stdout=subprocess.DEVNULL,
+    )
+    print(f"  -> Issue #{num} actualizada (Equipo: Ambos)")
+PYEOF
 
 echo "¡Listo! Todas las Issues reflejan ahora trabajo conjunto (Ambos)."
