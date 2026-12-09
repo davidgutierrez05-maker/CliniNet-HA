@@ -1,0 +1,55 @@
+name: Tarea del Proyecto (CliniNet HA)
+description: Nueva tarea o entregable vinculado a un Hito oficial ASIR 2026/2027
+title: "[T-XX] "
+labels: ["tarea"]
+body:
+  - type: input
+    id: hito
+    attributes:
+      label: Hito oficial asociado
+      description: Indica el Hito (0 a 8) del Calendario Oficial ASIR 2026/2027
+      placeholder: "Ej. Hito 4 - Prototipo Funcional Integrado (MVP)"
+    validations:
+      required: true
+  - type: dropdown
+    id: modulo
+    attributes:
+      label: Módulo(s) profesional(es)
+      multiple: true
+      options:
+        - PIASIR
+        - PAR
+        - ASO
+        - SRI
+        - IAW
+        - ABD
+        - SAD
+        - IPE II
+        - Optativa (Cloud/IA)
+        - Inglés Profesional
+    validations:
+      required: true
+  - type: dropdown
+    id: responsable
+    attributes:
+      label: Responsable principal (Lead)
+      options:
+        - David Gutiérrez Salinas
+        - Alejandro Gómez Romero
+        - Ambos (David y Alejandro)
+    validations:
+      required: true
+  - type: input
+    id: fechas
+    attributes:
+      label: Ventana de fechas (Inicio -> Fecha límite)
+      placeholder: "Ej. 12/02/2027 -> 19/02/2027"
+    validations:
+      required: true
+  - type: textarea
+    id: entregable
+    attributes:
+      label: Descripción y criterio de hecho (Entregable)
+      placeholder: "Describe qué se debe implementar o documentar y cómo se valida."
+    validations:
+      required: true
