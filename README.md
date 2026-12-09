@@ -9,27 +9,36 @@
 
 ---
 
-## Organización de la planificación en GitHub
+## Estructura del repositorio (replicando la organización de Drive y módulos ASIR)
 
-Este repositorio centraliza la planificación del proyecto siguiendo el **Calendario Oficial de Hitos Comunes (2026/2027)** y la **Sección 6 del Anteproyecto CliniNet HA**.
+- [`Anteproyecto_CliniNetHA_DavidGutierrez_AlejandroGomez.pdf`](./Anteproyecto_CliniNetHA_DavidGutierrez_AlejandroGomez.pdf): Anteproyecto técnico del proyecto CliniNet HA.
+- [`PLANIFICACION.md`](./PLANIFICACION.md): Planificación completa alineada con el **Anteproyecto (Sección 6)** y el **Calendario Oficial de Hitos Comunes (2026/2027)**.
+- [`Planificación.pdf`](./Planificación.pdf): Documento PDF para entregar en Google Classroom (`07 - Lista de tareas del proyecto (Planificación)`).
+- [`docs/Calendario_Oficial_Hitos_ASIR_2026_2027.pdf`](./docs/Calendario_Oficial_Hitos_ASIR_2026_2027.pdf): Calendario oficial de hitos comunes del curso 2026/2027.
+- [`docs/planificacion_github_projects.csv`](./docs/planificacion_github_projects.csv): Tabla CSV de tareas para hojas de cálculo o GitHub Projects.
+- **Carpetas por módulo (igual que en Google Drive + módulos de red/seguridad):**
+  - [`ABD/`](./ABD/) — Administración de Bases de Datos (esquema, MariaDB Galera, permisos y copias BD)
+  - [`ASO/`](./ASO/) — Administración de Sistemas Operativos (Proxmox VE, Active Directory, GPO, Debian, Ansible)
+  - [`IAW/`](./IAW/) — Implantación de Aplicaciones Web (Nginx, PHP-FPM, citas/expedientes, HTTPS)
+  - [`IE2/`](./IE2/) — Itinerario Personal para la Empleabilidad II (planificación, costes y viabilidad)
+  - [`INGLES/`](./INGLES/) — Inglés Profesional (*Abstract* y documentación en inglés)
+  - [`SRI/`](./SRI/) — Servicios de Red e Internet (DNS, DHCP, ficheros, VPN IPsec/OpenVPN, SSH)
+  - [`PAR/`](./PAR/) — Planificación y Administración de Redes (topología, direccionamiento IP, VLANs, Packet Tracer)
+  - [`SAD/`](./SAD/) — Seguridad y Alta Disponibilidad (pfSense CARP, Suricata, HAProxy/Keepalived, copias 3-2-1, pruebas HA)
+- [`scripts/`](./scripts/): Utilidades para sincronizar Milestones/Issues en GitHub y regenerar `Planificación.pdf`.
 
-- [`PLANIFICACION.md`](./PLANIFICACION.md): Planificación completa con hitos, tareas, responsables, fechas, entregables, módulos profesionales y flujo de trabajo en GitHub.
-- [`Planificación.pdf`](./Planificación.pdf): Documento PDF exportado para su entrega en Google Classroom (`07 - Lista de tareas del proyecto (Planificación)`).
-- [`docs/planificacion_github_projects.csv`](./docs/planificacion_github_projects.csv): Tabla estructurada para importar o consultar en GitHub Projects / hojas de cálculo.
-- [`scripts/sync_github_planificacion.sh`](./scripts/sync_github_planificacion.sh): Script para crear automáticamente los *Milestones* (Hitos 0–8), etiquetas de módulos ASIR y *Issues* en GitHub mediante `gh` CLI.
-- [`.github/ISSUE_TEMPLATE/tarea-proyecto.yml`](./.github/ISSUE_TEMPLATE/tarea-proyecto.yml): Plantilla de *Issue* para nuevas tareas o incidencias durante el desarrollo.
+---
 
-## Cómo subir y activar la planificación en GitHub
+## Sincronización rápida con GitHub
 
-1. Crea un repositorio vacío en GitHub (por ejemplo `clininet-ha`).
-2. Conecta este directorio local con tu repositorio remoto y sube los archivos:
-   ```bash
-   git remote add origin https://github.com/<tu-usuario>/clininet-ha.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. *(Opcional recomendado)* Si tienes instalado GitHub CLI (`gh`) y sesión iniciada (`gh auth login`), ejecuta:
-   ```bash
-   bash scripts/sync_github_planificacion.sh
-   ```
-   Esto creará automáticamente los **9 Milestones** (Hito 0 a Hito 8), las **etiquetas por módulo/responsable** y las **20 Issues** de planificación listas para añadir a un tablero **GitHub Projects** (`Backlog`, `To Do`, `In Progress`, `In Review`, `Done`).
+Para actualizar cambios en el repositorio remoto:
+```bash
+git add .
+git commit -m "docs: actualiza planificación conjunta y estructura de carpetas"
+git push
+```
+
+Para actualizar las Issues ya creadas en GitHub con el reparto conjunto (**Ambos — David y Alejandro**):
+```bash
+bash scripts/actualizar_issues_ambos.sh
+```

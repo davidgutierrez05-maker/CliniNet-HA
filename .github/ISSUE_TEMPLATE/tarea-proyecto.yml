@@ -1,7 +1,7 @@
 name: Tarea del Proyecto (CliniNet HA)
 description: Nueva tarea o entregable vinculado a un Hito oficial ASIR 2026/2027
 title: "[T-XX] "
-labels: ["tarea"]
+labels: ["Equipo: Ambos"]
 body:
   - type: input
     id: hito
@@ -32,11 +32,10 @@ body:
   - type: dropdown
     id: responsable
     attributes:
-      label: Responsable principal (Lead)
+      label: Responsables
+      default: 0
       options:
-        - David Gutiérrez Salinas
-        - Alejandro Gómez Romero
-        - Ambos (David y Alejandro)
+        - Ambos (David Gutiérrez Salinas y Alejandro Gómez Romero)
     validations:
       required: true
   - type: input

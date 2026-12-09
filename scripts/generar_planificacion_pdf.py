@@ -19,7 +19,7 @@ CONTENT_W = PAGE_W - 2 * MARGIN_X  # 15398 twips
 def w_p(text="", bold=False, italic=False, color="1F2937", size_half_pt=18,
         align="left", space_before=0, space_after=60, shading=None,
         left_border=None, keep_next=False):
-    p_pr = ['<w:spacing w:before="%d" w:after="%d" w:line="260" w:lineRule="auto"/>' % (space_before, space_after)]
+    p_pr = ['<w:spacing w:before="%d" w:after="%d" w:line="250" w:lineRule="auto"/>' % (space_before, space_after)]
     if align != "left":
         p_pr.append('<w:jc w:val="%s"/>' % align)
     if shading:
@@ -48,8 +48,7 @@ def w_p(text="", bold=False, italic=False, color="1F2937", size_half_pt=18,
 
 
 def w_p_runs(runs, align="left", space_before=0, space_after=60, shading=None, left_border=None, keep_next=False):
-    """runs: list of dicts {text, bold, italic, color, size}"""
-    p_pr = ['<w:spacing w:before="%d" w:after="%d" w:line="260" w:lineRule="auto"/>' % (space_before, space_after)]
+    p_pr = ['<w:spacing w:before="%d" w:after="%d" w:line="250" w:lineRule="auto"/>' % (space_before, space_after)]
     if align != "left":
         p_pr.append('<w:jc w:val="%s"/>' % align)
     if shading:
@@ -79,7 +78,7 @@ def w_p_runs(runs, align="left", space_before=0, space_after=60, shading=None, l
 def w_section_heading(title):
     return (
         '<w:p><w:pPr>'
-        '<w:spacing w:before="140" w:after="80"/>'
+        '<w:spacing w:before="130" w:after="75"/>'
         '<w:keepNext/>'
         '<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="3" w:color="17365D"/></w:pBdr>'
         '</w:pPr>'
@@ -95,12 +94,6 @@ def w_page_break():
 
 
 def w_table(col_widths, rows_data, header_rows=1, border_color="CBD5E1", cell_pad_v=70, cell_pad_h=95):
-    """
-    rows_data: list of rows. Each row is a list of cells.
-    Each cell can be:
-      - str
-      - dict with keys: paragraphs (list of XML strings) or text, fill, valign, align, bold, color, size
-    """
     grid = "".join('<w:gridCol w:w="%d"/>' % w for w in col_widths)
     tbl_pr = (
         '<w:tblPr>'
@@ -206,9 +199,10 @@ def build_document_xml():
         [
             {"text": "Equipo", "fill": "EEF2F7", "bold": True, "color": "17365D", "size": 16, "valign": "center"},
             {"paragraphs": [w_p_runs([
-                {"text": "David Gutiérrez Salinas (DGS)", "bold": True, "size": 16},
+                {"text": "David Gutiérrez Salinas", "bold": True, "size": 16},
                 {"text": " y ", "size": 16},
-                {"text": "Alejandro Gómez Romero (AGR)", "bold": True, "size": 16},
+                {"text": "Alejandro Gómez Romero", "bold": True, "size": 16},
+                {"text": " (trabajo conjunto en todas las tareas)", "italic": True, "color": "475569", "size": 15},
             ], space_after=0)], "fill": "FFFFFF", "valign": "center"},
             {"text": "Fecha Defensa", "fill": "EEF2F7", "bold": True, "color": "17365D", "size": 16, "valign": "center"},
             {"paragraphs": [w_p_runs([
@@ -221,16 +215,12 @@ def build_document_xml():
 
     parts.append(w_p("", size_half_pt=6, space_after=30))
 
-    # Nota de criterio
+    # Nota de criterio fiel al Anteproyecto
     parts.append(w_p_runs([
-        {"text": "Criterio de reparto de tareas: ", "bold": True, "color": "1E3A8A", "size": 16},
-        {"text": "Tal y como recoge el Anteproyecto CliniNet HA, ambos integrantes participan conjuntamente en diseño, despliegue, pruebas y documentación. Para garantizar la trazabilidad en ", "size": 16},
-        {"text": "GitHub Issues / Projects", "bold": True, "size": 16},
-        {"text": " (quién realiza qué y cuándo), cada tarea asigna un ", "size": 16},
-        {"text": "Responsable principal (Lead)", "bold": True, "size": 16},
-        {"text": " y un ", "size": 16},
-        {"text": "Apoyo / Revisor", "bold": True, "size": 16},
-        {"text": ", alineados íntegramente con el ", "size": 16},
+        {"text": "Reparto de tareas (Sección 6 del Anteproyecto CliniNet HA): ", "bold": True, "color": "1E3A8A", "size": 16},
+        {"text": "«Todas las tareas las realizamos entre los dos, David y Alejandro: ambos participamos en el diseño, el despliegue y las pruebas de cada bloque (red, sistemas, servicios, base de datos, aplicación web y seguridad), y también compartimos la documentación, las pruebas de alta disponibilidad y la presentación». Todas las tareas están asignadas a ", "size": 16},
+        {"text": "Ambos (David y Alejandro)", "bold": True, "color": "166534", "size": 16},
+        {"text": " en GitHub y alineadas con el ", "size": 16},
         {"text": "Calendario Oficial de Hitos Comunes ASIR (2026/2027).", "bold": True, "size": 16},
     ], shading="EFF6FF", left_border="2563EB", space_before=20, space_after=60))
 
@@ -243,7 +233,7 @@ def build_document_xml():
         [
             {"paragraphs": [w_p("Hito 0", bold=True, size_half_pt=16, space_after=15), w_p("Análisis y Viabilidad", size_half_pt=15, color="475569", space_after=0)]},
             {"text": "30 Sep 2026", "bold": True},
-            "Estudio del sector sanitario, detección de necesidades (RGPD art. 9 y 32), formación de equipo, configuración de GitHub y guion inicial.",
+            "Estudio del sector sanitario, detección de necesidades (RGPD art. 9 y 32), formación de equipo, configuración de GitHub/Drive y guion inicial.",
             "PIASIR (Coord. inicial)",
             "RA1"
         ],
@@ -313,68 +303,61 @@ def build_document_xml():
     ]
     parts.append(w_table(hitos_w, hitos_rows, header_rows=1, cell_pad_v=60, cell_pad_h=85))
 
-    # Salto a pagina 2: tabla de tareas
+    # Salto a pagina 2: tabla de tareas (todas con Ambos)
     parts.append(w_page_break())
     parts.append(w_section_heading("2. Planificación Detallada de Tareas en GitHub (Quién, Qué y Cuándo)"))
 
-    tasks_w = [760, 1020, 4220, 1450, 1850, 1650, 1220, 1220, 2008]  # sum = 15398
+    tasks_w = [760, 1020, 1780, 4120, 1450, 1850, 1180, 1180, 2058]  # sum = 15398
     tasks_rows = [
-        ["ID", "Hito", "Tarea (Issue en GitHub)", "Módulos", "Responsable (Lead)", "Apoyo / Rev.", "Inicio", "Límite", "Entregable / Criterio"]
+        ["ID", "Hito", "Bloque Anteproyecto", "Tarea (Issue en GitHub)", "Módulos", "Responsables", "Inicio", "Límite", "Entregable / Criterio"]
     ]
 
     tareas = [
-        ("T0.1", "Hito 0", "Estudio del sector sanitario, necesidades y requisitos RGPD (art. 9 y 32)", "PIASIR · IPE II", "David Gutiérrez", "Alejandro Gómez", "14/09/2026", "22/09/2026", "Análisis Centro Médico Guadalquivir"),
-        ("T0.2", "Hito 0", "Configuración de GitHub (repo, Milestones, etiquetas, Projects) y guion inicial", "PIASIR", "Alejandro Gómez", "David Gutiérrez", "21/09/2026", "30/09/2026", "Repo + Kanban + guion inicial"),
-        ("T1.1", "Hito 1", "Objetivos, alcance (producción vs lab 8 máquinas) y arquitectura preliminar", "PIASIR · ASO · PAR", "David Gutiérrez", "Alejandro Gómez", "01/10/2026", "20/11/2026", "Secciones 1–4 del Anteproyecto"),
-        ("T1.2", "Hito 1", "Plan de trabajo y estudio económico (25.305 € inversión / 5.553 € anuales)", "PIASIR · IPE II", "Alejandro Gómez", "David Gutiérrez", "16/11/2026", "12/12/2026", "Anteproyecto completo validado"),
-        ("T2A.1", "Hito 2A", "Diagrama lógico/físico de red multisede en Draw.io / Packet Tracer", "PAR", "Alejandro Gómez", "David Gutiérrez", "12/12/2026", "17/12/2026", "Esquema Sevilla CARP + Dos Hermanas"),
-        ("T2A.2", "Hito 2A", "Tabla IP completa, 5 VLANs/sede (10.10.x y 10.20.x), trunking y reglas pfSense", "PAR · SAD", "David Gutiérrez", "Alejandro Gómez", "12/12/2026", "19/12/2026", "Tabla IP + matriz filtrado inter-VLAN"),
-        ("T2B.1", "Hito 2B", "Diagrama E/R, modelo relacional normalizado, diccionario y permisos SGBD", "ABD", "David Gutiérrez", "Alejandro Gómez", "07/01/2027", "18/01/2027", "E/R + SQL + mínimos privilegios BD"),
-        ("T2B.2", "Hito 2B", "Wireframes de citas/expedientes, navegación, 5 roles y arq. Nginx+PHP-FPM", "IAW", "Alejandro Gómez", "David Gutiérrez", "07/01/2027", "22/01/2027", "Prototipos UI + mapa rutas + arq. web"),
-        ("T3.1", "Hito 3", "Despliegue Proxmox VE, VMs (pfSense, WS Core DC1), LXC y medición de RAM", "ASO", "David Gutiérrez", "Alejandro Gómez", "23/01/2027", "05/02/2027", "8 máquinas base (< 9 GB RAM)"),
-        ("T3.2", "Hito 3", "Active Directory (grupos/GPO), scripts PS/Bash, DNS (dir./inv.), DHCP y ficheros", "ASO · SRI", "Alejandro Gómez", "David Gutiérrez", "25/01/2027", "10/02/2027", "AD, DNS/DHCP, ficheros y SSH clave"),
-        ("T3.3", "Hito 3", "Entorno de contenedores LXC y base de automatización Ansible / entorno cloud", "Optativa · ASO", "David Gutiérrez", "Alejandro Gómez", "01/02/2027", "12/02/2027", "Contenedores e inventario Ansible"),
-        ("T4.1", "Hito 4", "Clúster MariaDB Galera (3 nodos), HAProxy+Keepalived (VIP) e integración web", "ABD · IAW", "David Gutiérrez", "Alejandro Gómez", "12/02/2027", "18/02/2027", "MVP web conectado a Galera por roles"),
-        ("T4.2", "Hito 4", "Perímetro seguro: pfSense, VPN IPsec/strongSwan, OpenVPN 2FA, CA SSL/TLS y VLANs", "SAD · SRI", "Alejandro Gómez", "David Gutiérrez", "12/02/2027", "19/02/2027", "VPN 2FA, HTTPS y aislamiento VLAN"),
-        ("T5.1", "Hito 5", "Copias automatizadas 3-2-1 cifradas (AES-256 / mariabackup) y acta restauración", "SAD · ABD", "Alejandro Gómez", "David Gutiérrez", "22/02/2027", "26/03/2027", "Backups 3-2-1 + réplica + acta mensual"),
-        ("T5.2", "Hito 5", "Bastionado (Suricata, Fail2ban, TLS), Nmap/OpenVAS, syslog y Zabbix+Grafana", "SAD · ASO", "David Gutiérrez", "Alejandro Gómez", "01/03/2027", "05/04/2027", "Escaneo limpio y alertas Telegram"),
-        ("T5.3", "Hito 5", "Automatización integral con Ansible y revisión final de costes y viabilidad", "ASO · IPE II", "Alejandro Gómez", "David Gutiérrez", "22/03/2027", "09/04/2027", "Playbooks reproducibles y anexo costes"),
-        ("T6.1", "Hito 6", "Simulación 3 caídas HA (Galera, VPN, Sevilla), RTO/RPO, carga e incidencias", "SAD · ABD", "David Gutiérrez", "Alejandro Gómez", "10/04/2027", "22/04/2027", "Plan contingencia (RTO<1h, RPO=0)"),
-        ("T6.2", "Hito 6", "Redacción del Resumen Ejecutivo (Abstract) en inglés y vídeo demo de respaldo", "Inglés · PIASIR", "Alejandro Gómez", "David Gutiérrez", "15/04/2027", "26/04/2027", "Abstract revisado y vídeo grabado"),
-        ("T7.1", "Hito 7", "Memoria Final en PDF, declaración explícita de uso de IA y cierre GitHub (v1.0)", "PIASIR · Todos", "David Gutiérrez", "Alejandro Gómez", "26/04/2027", "04/05/2027", "Memoria PDF y release v1.0 en GitHub"),
-        ("T7.2", "Hito 7", "Presentación visual ejecutiva (máx. 10 min) y entrega cerrada en Classroom", "PIASIR · IPE II", "Alejandro Gómez", "David Gutiérrez", "28/04/2027", "05/05/2027", "Entrega cerrada 7 días antes defensa"),
-        ("T8.1", "Hito 8", "Ensayo general de exposición (10–15 min) y checklist demo en vivo (fallos HA)", "Todos", "Ambos (DGS y AGR)", "Equitativo", "06/05/2027", "11/05/2027", "Ensayo cronometrado y lab verificado"),
-        ("T8.2", "Hito 8", "Defensa Pública presencial ante Tribunal (exposición + demo + preguntas)", "Todos", "Ambos (DGS y AGR)", "Equitativo", "12/05/2027", "12/05/2027", "Defensa completada ante Tribunal"),
+        ("T0.1", "Hito 0", "1. Análisis y planif.", "Estudio del sector sanitario, necesidades y requisitos RGPD (art. 9 y 32)", "PIASIR · IPE II", "14/09/2026", "22/09/2026", "Análisis Centro Médico Guadalquivir"),
+        ("T0.2", "Hito 0", "1. Análisis y planif.", "Configuración de GitHub (repo, Milestones, Projects), Drive y guion inicial", "PIASIR", "21/09/2026", "30/09/2026", "Repo + carpetas Drive + Kanban + guion"),
+        ("T1.1", "Hito 1", "1. Análisis y planif.", "Objetivos, alcance (producción vs lab 8 máquinas) y arquitectura preliminar", "PIASIR · ASO · PAR", "01/10/2026", "20/11/2026", "Secciones 1–4 del Anteproyecto"),
+        ("T1.2", "Hito 1", "1. Análisis y planif.", "Plan de trabajo y estudio económico (25.305 € inversión / 5.553 € anuales)", "PIASIR · IPE II", "16/11/2026", "12/12/2026", "Anteproyecto completo validado"),
+        ("T2A.1", "Hito 2A", "2. Red, VLAN y dir.", "Diagrama lógico/físico de red multisede en Draw.io / Packet Tracer", "PAR", "12/12/2026", "17/12/2026", "Esquema Sevilla CARP + Dos Hermanas"),
+        ("T2A.2", "Hito 2A", "2. Red, VLAN y dir.", "Tabla IP completa, 5 VLANs/sede (10.10.x y 10.20.x), trunking y reglas pfSense", "PAR · SAD", "12/12/2026", "19/12/2026", "Tabla IP + matriz filtrado inter-VLAN"),
+        ("T2B.1", "Hito 2B", "5–6. BD y App web", "Diagrama E/R, modelo relacional normalizado, diccionario y permisos SGBD", "ABD", "07/01/2027", "18/01/2027", "E/R + SQL + mínimos privilegios BD"),
+        ("T2B.2", "Hito 2B", "6. App web", "Wireframes de citas/expedientes, navegación, 5 roles y arq. Nginx+PHP-FPM", "IAW", "07/01/2027", "22/01/2027", "Prototipos UI + mapa rutas + arq. web"),
+        ("T3.1", "Hito 3", "3. Virtualización y serv.", "Despliegue Proxmox VE, VMs (pfSense, WS Core DC1), LXC y medición de RAM", "ASO", "23/01/2027", "05/02/2027", "8 máquinas base (< 9 GB RAM)"),
+        ("T3.2", "Hito 3", "3–4. AD y serv. red", "Active Directory (grupos/GPO), scripts PS/Bash, DNS (dir./inv.), DHCP y ficheros", "ASO · SRI", "25/01/2027", "10/02/2027", "AD, DNS/DHCP, ficheros y SSH clave"),
+        ("T3.3", "Hito 3", "9. Automatización", "Entorno de contenedores LXC y base de automatización Ansible / entorno cloud", "Optativa · ASO", "01/02/2027", "12/02/2027", "Contenedores e inventario Ansible"),
+        ("T4.1", "Hito 4", "5–6. Galera y App web", "Clúster MariaDB Galera (3 nodos), HAProxy+Keepalived (VIP) e integración web", "ABD · IAW", "12/02/2027", "18/02/2027", "MVP web conectado a Galera por roles"),
+        ("T4.2", "Hito 4", "4 y 7. VPN y seg.", "Perímetro seguro: pfSense, VPN IPsec/strongSwan, OpenVPN 2FA, CA SSL/TLS y VLANs", "SAD · SRI", "12/02/2027", "19/02/2027", "VPN 2FA, HTTPS y aislamiento VLAN"),
+        ("T5.1", "Hito 5", "8. Copias 3-2-1", "Copias automatizadas 3-2-1 cifradas (AES-256 / mariabackup) y acta restauración", "SAD · ABD", "22/02/2027", "26/03/2027", "Backups 3-2-1 + réplica + acta mensual"),
+        ("T5.2", "Hito 5", "7. Seguridad y mon.", "Bastionado (Suricata, Fail2ban, TLS), Nmap/OpenVAS, syslog y Zabbix+Grafana", "SAD · ASO", "01/03/2027", "05/04/2027", "Escaneo limpio y alertas Telegram"),
+        ("T5.3", "Hito 5", "9. Automatización", "Automatización integral con Ansible y revisión final de costes y viabilidad", "ASO · IPE II", "22/03/2027", "09/04/2027", "Playbooks reproducibles y anexo costes"),
+        ("T6.1", "Hito 6", "10. Pruebas HA y doc.", "Simulación 3 caídas HA (Galera, VPN, Sevilla), RTO/RPO, carga e incidencias", "SAD · ABD", "10/04/2027", "22/04/2027", "Plan contingencia (RTO<1h, RPO=0)"),
+        ("T6.2", "Hito 6", "10. Pruebas HA y doc.", "Redacción del Resumen Ejecutivo (Abstract) en inglés y vídeo demo de respaldo", "Inglés · PIASIR", "15/04/2027", "26/04/2027", "Abstract revisado y vídeo grabado"),
+        ("T7.1", "Hito 7", "10. Pruebas HA y doc.", "Memoria Final en PDF, declaración explícita de uso de IA y cierre GitHub (v1.0)", "PIASIR · Todos", "26/04/2027", "04/05/2027", "Memoria PDF y release v1.0 en GitHub"),
+        ("T7.2", "Hito 7", "10. Pruebas HA y doc.", "Presentación visual ejecutiva (máx. 10 min) y entrega cerrada en Classroom", "PIASIR · IPE II", "28/04/2027", "05/05/2027", "Entrega cerrada 7 días antes defensa"),
+        ("T8.1", "Hito 8", "10. Pruebas HA y doc.", "Ensayo general de exposición (10–15 min) y checklist demo en vivo (fallos HA)", "Todos", "06/05/2027", "11/05/2027", "Ensayo cronometrado y lab verificado"),
+        ("T8.2", "Hito 8", "10. Pruebas HA y doc.", "Defensa Pública presencial ante Tribunal (exposición + demo + preguntas)", "Todos", "12/05/2027", "12/05/2027", "Defensa completada ante Tribunal"),
     ]
 
-    for idx, t in enumerate(tareas):
-        tid, hito, titulo, mods, lead, apoyo, ini, lim, entr = t
-        if "David" in lead:
-            lead_cell = {"text": lead, "fill": "DBEAFE", "bold": True, "color": "1E40AF", "size": 15}
-        elif "Alejandro" in lead:
-            lead_cell = {"text": lead, "fill": "EDE9FE", "bold": True, "color": "5B21B6", "size": 15}
-        else:
-            lead_cell = {"text": lead, "fill": "DCFCE7", "bold": True, "color": "166534", "size": 15}
-
+    for t in tareas:
+        tid, hito, bloque, titulo, mods, ini, lim, entr = t
         tasks_rows.append([
             {"text": tid, "bold": True, "size": 14},
             {"text": hito, "size": 14},
+            {"text": bloque, "color": "334155", "size": 13},
             {"text": titulo, "size": 14},
             {"text": mods, "bold": True, "color": "334155", "size": 13},
-            lead_cell,
-            {"text": apoyo, "size": 14},
+            {"text": "Ambos (David y Alejandro)", "fill": "DCFCE7", "bold": True, "color": "166534", "size": 14},
             {"text": ini, "size": 13, "align": "center"},
             {"text": lim, "bold": True, "size": 13, "align": "center"},
             {"text": entr, "size": 13},
         ])
 
-    parts.append(w_table(tasks_w, tasks_rows, header_rows=1, cell_pad_v=32, cell_pad_h=60))
+    parts.append(w_table(tasks_w, tasks_rows, header_rows=1, cell_pad_v=32, cell_pad_h=58))
 
-    # Pagina final: Cronograma Gantt + Flujo en GitHub
+    # Pagina 3: Cronograma Gantt + Organizacion GitHub y Carpetas Drive
     parts.append(w_page_break())
     parts.append(w_section_heading("3. Cronograma Visual por Fases (Septiembre 2026 – Mayo 2027)"))
 
-    gantt_w = [4700, 1698] + [1000] * 9  # 4700 + 1698 + 9000 = 15398
+    gantt_w = [4700, 1698] + [1000] * 9
     months = ["Sep 26", "Oct 26", "Nov 26", "Dic 26", "Ene 27", "Feb 27", "Mar 27", "Abr 27", "May 27"]
     gantt_rows = [
         [{"text": "Hito / Fase Oficial", "align": "left"}, {"text": "Límite", "align": "center"}] +
@@ -407,15 +390,15 @@ def build_document_xml():
 
     parts.append(w_table(gantt_w, gantt_rows, header_rows=1, cell_pad_v=55, cell_pad_h=55))
 
-    parts.append(w_section_heading("4. Organización y Seguimiento en GitHub"))
+    parts.append(w_section_heading("4. Organización en GitHub y Estructura de Carpetas"))
     gh_w = [3400, 11998]
     gh_rows = [
         ["Elemento en GitHub", "Configuración aplicada al proyecto CliniNet HA"],
         [{"text": "Milestones (Hitos)", "bold": True}, "9 hitos oficiales (Hito 0 a Hito 8) con fechas límite exactas sincronizadas con el Calendario Oficial ASIR 2026/2027."],
-        [{"text": "Issues y Plantilla YAML", "bold": True}, "22 Issues trazables (T0.1–T8.2) con módulo ASIR, responsable asignado, fechas y entregable verificable (.github/ISSUE_TEMPLATE/tarea-proyecto.yml)."],
-        [{"text": "Tablero GitHub Projects", "bold": True}, "Flujo Kanban en 5 columnas: Backlog  →  Por hacer  →  En progreso  →  En revisión (Co-autor)  →  Completado."],
-        [{"text": "Etiquetas (Labels)", "bold": True}, "Por módulo (PIASIR, PAR, ASO, SRI, IAW, ABD, SAD, IPE II, Optativa, Inglés) y por responsable (Lead: David, Lead: Alejandro, Equipo: Ambos)."],
-        [{"text": "Equilibrio de carga", "bold": True}, "David Gutiérrez lidera 10 tareas y Alejandro Gómez lidera 10 tareas, con revisión cruzada mutua en todas y ejecución conjunta del Hito 8 (Defensa)."],
+        [{"text": "Issues y Plantilla YAML", "bold": True}, "22 Issues trazables (T0.1–T8.2) asignadas a Ambos (David Gutiérrez y Alejandro Gómez), con módulo ASIR, fechas y criterio de hecho."],
+        [{"text": "Tablero GitHub Projects", "bold": True}, "Flujo Kanban en 5 columnas: Backlog  →  Por hacer  →  En progreso  →  En revisión  →  Completado."],
+        [{"text": "Etiquetas (Labels)", "bold": True}, "Por módulo (PIASIR, PAR, ASO, SRI, IAW, ABD, SAD, IPE II, Optativa, Inglés) y etiqueta común Equipo: Ambos."],
+        [{"text": "Carpetas por módulo (Drive)", "bold": True}, "Estructura unificada con Google Drive: ABD/, ASO/, IAW/, IE2/, INGLES/, SRI/, PAR/ y SAD/, junto a Anteproyecto y Planificación en raíz."],
     ]
     parts.append(w_table(gh_w, gh_rows, header_rows=1, cell_pad_v=60, cell_pad_h=90))
 
