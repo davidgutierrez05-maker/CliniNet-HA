@@ -12,6 +12,7 @@
 ## Estructura del repositorio (replicando la organización de Drive y módulos ASIR)
 
 - [`Anteproyecto_CliniNetHA_DavidGutierrez_AlejandroGomez.pdf`](./Anteproyecto_CliniNetHA_DavidGutierrez_AlejandroGomez.pdf): Anteproyecto técnico del proyecto CliniNet HA.
+- [`Topologia de red.PNG`](./Topologia%20de%20red.PNG): Esquema inicial de red PYME (Packet Tracer).
 - [`PLANIFICACION.md`](./PLANIFICACION.md): Planificación completa alineada con el **Anteproyecto (Sección 6)** y el **Calendario Oficial de Hitos Comunes (2026/2027)**.
 - [`Planificación.pdf`](./Planificación.pdf): Documento PDF para entregar en Google Classroom (`07 - Lista de tareas del proyecto (Planificación)`).
 - [`docs/Calendario_Oficial_Hitos_ASIR_2026_2027.pdf`](./docs/Calendario_Oficial_Hitos_ASIR_2026_2027.pdf): Calendario oficial de hitos comunes del curso 2026/2027.
@@ -42,3 +43,9 @@ Para actualizar las Issues ya creadas en GitHub con el reparto conjunto (**Ambos
 ```bash
 bash scripts/actualizar_issues_ambos.sh
 ```
+
+---
+
+## Topología inicial de partida (PYME)
+
+![Topología de red PYME](./Topologia%20de%20red.PNG)
